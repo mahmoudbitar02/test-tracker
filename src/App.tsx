@@ -1,11 +1,11 @@
-import { Button } from "./components/ui/button";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./router/Router";
 
 function App() {
   return (
-    <div className="bg-red-600">
-      hallo
-      <Button>test</Button>
-    </div>
+    <>
+      <RouterProvider router={router} />
+    </>
   );
 }
 
