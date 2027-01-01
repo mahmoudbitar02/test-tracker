@@ -15,9 +15,7 @@ function Root() {
     }
   }
 
-  function handleLogin() {
-    navigate("/login");
-  }
+  function handleLogin() {}
 
   return (
     <div>
@@ -30,12 +28,18 @@ function Root() {
         <div>
           <Button
             onClick={() => {
-              console.log("signup function fehlt");
+              navigate("/signup");
             }}
           >
             signup
           </Button>
-          <Button onClick={handleLogin}>login</Button>
+          <Button
+            onClick={() => {
+              navigate("/login");
+            }}
+          >
+            login
+          </Button>
         </div>
       )}
       <div>
