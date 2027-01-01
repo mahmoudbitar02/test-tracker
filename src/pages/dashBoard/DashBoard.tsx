@@ -1,5 +1,25 @@
+import { Button } from "@/components/ui/button";
+import { useAuthContext } from "@/context/AuthContext";
+import { useNavigate } from "react-router-dom";
+
 function DashBoard() {
-  return <div>hallo from Dashboard</div>;
+  const { user, logout } = useAuthContext();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    const { error } = await logout();
+    if (error) {
+      console.log(error);
+    } else {
+      navigate("/login");
+    }
+  }
+  return (
+    <div>
+      <h3>hallo {user?.email}</h3>
+      <Button onClick={handleLogout}>logout</Button>
+    </div>
+  );
 }
 
 export default DashBoard;

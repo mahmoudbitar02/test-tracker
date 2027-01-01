@@ -5,7 +5,7 @@ function ProtectedRoute() {
   const { session } = useAuthContext();
 
   if (!session?.user) {
-    <Navigate to={"/login"} replace />;
+    return <Navigate to={"/login"} replace />;
   }
   return (
     <div>
