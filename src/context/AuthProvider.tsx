@@ -34,10 +34,16 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
     return { error };
   }
 
-  async function signup(email: string, password: string) {
+  async function signup(email: string, password: string, firstName: string, lastName: string) {
     const { error } = await supabase.auth.signUp({
       email: email,
       password: password,
+      options: {
+        data: {
+          first_name: firstName,
+          last_name: lastName,
+        },
+      },
     });
     return { error };
   }

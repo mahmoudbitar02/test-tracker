@@ -6,7 +6,7 @@ type AuthContextType = {
   session: Session | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<{ error: AuthError | null }>;
-  signup: (email: string, password: string) => Promise<{ error: AuthError | null }>;
+  signup: (email: string, password: string, firstName: string, lastName: string) => Promise<{ error: AuthError | null }>;
   logout: () => Promise<{ error: AuthError | null }>;
 };
 

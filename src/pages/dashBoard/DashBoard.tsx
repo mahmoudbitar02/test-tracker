@@ -16,7 +16,7 @@ function DashBoard() {
   }
   return (
     <div>
-      <h3>hallo {user?.email}</h3>
+      <h3>hallo {user?.user_metadata.first_name}</h3>
       <Button onClick={handleLogout}>logout</Button>
     </div>
   );

@@ -15,14 +15,12 @@ function Root() {
     }
   }
 
-  function handleLogin() {}
-
   return (
     <div>
       {session ? (
         <div>
           <Button onClick={handleLogout}>Logout</Button>
-          <p>hello {session.user.email}</p>
+          <p>hello {session.user.user_metadata.first_name}</p>
         </div>
       ) : (
         <div>
